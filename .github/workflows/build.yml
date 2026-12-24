@@ -15,7 +15,7 @@ jobs:
       - name: Extract project ZIP
         run: |
           unzip -o RotateControl-cloud-build.zip -d extracted
-          find extracted -maxdepth 3 -type d
+          find extracted -maxdepth 5 -type f
 
       - name: Locate project
         run: |
