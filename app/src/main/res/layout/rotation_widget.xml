@@ -9,7 +9,7 @@
     <Button
         android:id="@+id/widgetPortrait"
         android:layout_width="0dp"
-        android:layout_height="48dp"
+        android:layout_height="40dp"
         android:layout_weight="1"
         android:text="DİKEY"
         android:textSize="12sp"
@@ -19,7 +19,7 @@
     <Button
         android:id="@+id/widgetLandscape"
         android:layout_width="0dp"
-        android:layout_height="48dp"
+        android:layout_height="40dp"
         android:layout_weight="1"
         android:text="YATAY"
         android:textSize="12sp"
