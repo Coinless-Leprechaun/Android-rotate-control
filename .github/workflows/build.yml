@@ -12,22 +12,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Extract project ZIP
-        run: |
-          unzip -o RotateControl-cloud-build.zip -d extracted
-          find extracted -maxdepth 5 -type f
-
-      - name: Locate project
-        run: |
-          ROOT=$(find extracted -name settings.gradle.kts -printf '%h\n' | head -n 1)
-          cp -r "$ROOT"/. .
-          test -d app
-
       - name: Set up JDK
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
 
       - name: Build APK
         run: gradle assembleDebug
