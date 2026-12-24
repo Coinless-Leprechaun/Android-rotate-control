@@ -12,6 +12,17 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Extract project ZIP
+        run: |
+          unzip -o RotateControl-cloud-build.zip -d extracted
+          find extracted -maxdepth 3 -type d
+
+      - name: Locate project
+        run: |
+          ROOT=$(find extracted -name settings.gradle.kts -printf '%h\n' | head -n 1)
+          cp -r "$ROOT"/. .
+          test -d app
+
       - name: Set up JDK
         uses: actions/setup-java@v4
         with:
@@ -19,8 +30,7 @@ jobs:
           java-version: '17'
 
       - name: Build APK
-        uses: gradle/actions/setup-gradle@v4
-      - run: gradle assembleDebug
+        run: gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
